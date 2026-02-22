@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dünyalar Güzelime...</title>
+    <style>
+        :root { --pink: #ff4d6d; --dark-pink: #c9184a; --bg: #0f0f13; }
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; background: var(--bg); color: white; overflow-x: hidden; transition: 2s; }
+        .hidden { display: none !important; }
+        .card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border-radius: 20px; padding: 20px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.1); text-align: center; }
+
+        /* 1. PARMAK İZİ EKRANI */
+        #finger-screen { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .finger-btn { width: 100px; height: 130px; background: radial-gradient(circle, var(--pink), var(--dark-pink)); border-radius: 35px; box-shadow: 0 0 30px var(--pink); border: none; cursor: pointer; }
+        
+        /* 2. HOŞGELDİN */
+        #welcome-screen { height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(45deg, #10002b, #3c096c); font-size: 2rem; text-align: center; color: #ffb3c6; }
+
+        /* 3. DASHBOARD */
+        .container { padding: 15px; max-width: 500px; margin: 0 auto; }
+        #time-elapsed { font-size: 1.4rem; color: var(--pink); font-weight: bold; margin: 10px 0; }
+        
+        /* Güzellik İbresi */
+        .meter-container { width: 100%; height: 20px; background: #222; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+        #fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--pink), #ffea00); transition: 0.1s; }
+        .gas-pedal { padding: 15px 40px; background: #444; border: none; border-radius: 10px; color: white; font-weight: bold; box-shadow: 0 5px 0 #222; }
+        .gas-pedal:active { transform: translateY(3px); box-shadow: 0 2px 0 #222; background: var(--dark-pink); }
+
+        /* Çark */
+        .wheel-wrap { position: relative; width: 220px; height: 220px; margin: 20px auto; }
+        #wheel { width: 100%; height: 100%; border-radius: 50%; border: 5px solid var(--pink); transition: 4s cubic-bezier(0.1, 0, 0.1, 1); position: relative; overflow: hidden; }
+        .slice { position: absolute; width: 50%; height: 50%; transform-origin: 100% 100%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: white; border: 0.1px solid rgba(255,255,255,0.1); }
+
+        /* Bahçe */
+        .garden { height: 100px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 4px solid #3d2b1f; margin-bottom: 10px; }
+        .flower { font-size: 3.5rem; transform: scaleY(0); transform-origin: bottom; transition: 2s; }
+
+        /* Dedektör */
+        #cam-box { width: 100%; height: 200px; background: #000; border-radius: 15px; position: relative; overflow: hidden; }
+        video { width: 100%; height: 100%; object-fit: cover; }
+        .scan-line { position: absolute; top: 0; width: 100%; height: 3px; background: #0f0; animation: scan 2s infinite; }
+
+        /* Labirent */
+        #maze-area { height: 400px; background: #1a1a2e; position: relative; overflow: hidden; border-radius: 15px; }
+        .maze-photo { width: 70px; height: 70px; border: 3px solid white; border-radius: 10px; position: absolute; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        #player { width: 25px; height: 25px; background: gold; border-radius: 50%; position: absolute; z-index: 100; box-shadow: 0 0 15px gold; }
+
+        /* Gece Modu */
+        .starry { background: #050510 !important; }
+        .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: transparent; z-index: -1; pointer-events: none; }
+
+        @keyframes scan { from { top: 0; } to { top: 100%; } }
+    </style>
+</head>
+<body>
+
+    <div id="finger-screen">
+        <button class="finger-btn" id="f-trigger"></button>
+        <p style="color: var(--pink); margin-top: 20px;">Sadece dünyanın en güzeli girebilir...</p>
+    </div>
+
+    <div id="welcome-screen" class="hidden"><h1>HOŞŞGELDİNNN<br>GÜZELİMMM 💖</h1></div>
+
+    <div id="main-content" class="container hidden">
+        
+        <div class="card">
+            <h3>Buluştuğumuz İlk Günden Beri...</h3>
+            <div id="time-elapsed"></div>
+            <p style="font-size: 0.9rem; color: #ffb3c6;">İyi ki seni görmüşüm, iyi ki seni tanımışım, iyi ki seni sevmişim dünyalarrrr güzelimmm benimmm iyiii kiiii varsınnn😘😘😘🫶🫶🫶🫶</p>
+        </div>
+
+        <div class="card" style="display:flex; justify-content:space-around; align-items:center;">
+            <div style="text-align:left;">
+                <p><b>Hava Durumu:</b> Onun Yanı</p>
+                <p><b>Sıcaklık:</b> 1.000.000°C</p>
+            </div>
+            <div style="font-size:3.5rem; text-shadow: 0 0 20px var(--pink);">☀️</div>
+        </div>
+
+        <div class="card">
+            <h3>Güzellik İbresi</h3>
+            <div class="meter-container"><div id="fill"></div></div>
+            <button class="gas-pedal" id="pedal-btn">GAZA BAS 🏎️</button>
+            <p id="gas-msg" style="font-weight:bold; color:var(--pink); margin-top:10px;"></p>
+        </div>
+
+        <div class="card">
+            <h3>Zarafet Çarkı</h3>
+            <div class="wheel-wrap">
+                <div style="position:absolute; top:-10px; left:50%; transform:translateX(-50%); z-index:5;">▼</div>
+                <div id="wheel">
+                    <div class="slice" style="background:#ff4d6d; transform: rotate(0deg) skewY(18deg);">Masaj</div>
+                    <div class="slice" style="background:#c9184a; transform: rotate(72deg) skewY(18deg);">Evet Günü</div>
+                    <div class="slice" style="background:#ff758f; transform: rotate(144deg) skewY(18deg);">Öpücük</div>
+                    <div class="slice" style="background:#800f2f; transform: rotate(216deg) skewY(18deg);">Sihirli Değnek</div>
+                    <div class="slice" style="background:#590d22; transform: rotate(288deg) skewY(18deg);">Şanslı Gün</div>
+                </div>
+            </div>
+            <button onclick="spin()" class="gas-pedal" style="background:var(--pink);">ÇEVİR</button>
+            <p id="wheel-res" style="margin-top:10px; color:gold;"></p>
+        </div>
+
+        <div class="card">
+            <h3>Lale Bahçemiz</h3>
+            <div class="garden">
+                <div class="flower">🌷</div><div class="flower" style="margin:0 20px;">🤍</div><div class="flower">🌷</div>
+            </div>
+            <button class="gas-pedal" id="water-btn" style="background:#48cae4;">SULA 💧</button>
+            <p id="garden-msg" class="hidden" style="color:#ffb3c6; margin-top:10px;">BU ÇİÇEKLER SENİN İÇİNNN GÜZELİMMM</p>
+        </div>
+
+        <div class="card">
+            <h3>Güzellik Dedektörü</h3>
+            <button onclick="detect()" class="gas-pedal" style="background:#2b9348;">TARA 🔍</button>
+            <div id="cam-box" class="hidden">
+                <video id="vid" autoplay playsinline></video>
+                <div class="scan-line"></div>
+            </div>
+            <p id="det-res" style="color:#0f0; margin-top:10px;"></p>
+        </div>
+
+        <div class="card">
+            <h3>Aşk Testi</h3>
+            <div id="q-area">
+                <p id="q-text">Dünyanın en şanslı insanı kimdir?</p>
+                <button onclick="qNext()" class="gas-pedal" style="font-size:0.8rem; padding:10px 20px; margin:5px;">Sen</button>
+                <button onclick="qNext()" class="gas-pedal" style="font-size:0.8rem; padding:10px 20px; margin:5px;">Ben</button>
+            </div>
+        </div>
+
+        <div class="card" style="padding:0;">
+            <h3>3D Rüya Labirenti</h3>
+            <div id="maze-area">
+                <div id="player" style="left:10px; top:350px;"></div>
+                <img src="ben1.jpg" class="maze-photo" style="left:20px; top:200px;" alt="Ben">
+                <img src="ben2.jpg" class="maze-photo" style="left:120px; top:50px;" alt="Ben">
+                <img src="o1.jpg" class="maze-photo" style="right:20px; top:200px;" alt="O">
+                <img src="o2.jpg" class="maze-photo" style="right:120px; top:50px;" alt="O">
+                
+                <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%);">❤️ BİTİŞ</div>
+            </div>
+            <p style="font-size:0.8rem; margin:10px;">Joystick ile hareket et (Ekrana dokun ve sürükle)</p>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. GİRİŞ & PARMAK İZİ
+        const fBtn = document.getElementById('f-trigger');
+        let fTimer;
+        function entry() {
+            if(navigator.vibrate) navigator.vibrate(60);
+            fTimer = setTimeout(() => {
+                document.getElementById('finger-screen').classList.add('hidden');
+                document.getElementById('welcome-screen').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('welcome-screen').classList.add('hidden');
+                    document.getElementById('main-content').classList.remove('hidden');
+                }, 2500);
+            }, 1500);
+        }
+        fBtn.addEventListener('mousedown', entry); fBtn.addEventListener('touchstart', entry);
+        fBtn.addEventListener('mouseup', () => clearTimeout(fTimer));
+
+        // 2. SAYAÇ (16 Eylül 2024)
+        setInterval(() => {
+            const diff = new Date() - new Date('2024-09-16T00:00:00');
+            const d = Math.floor(diff/86400000);
+            const h = Math.floor((diff/3600000)%24);
+            const m = Math.floor((diff/60000)%60);
+            const s = Math.floor((diff/1000)%60);
+            document.getElementById('time-elapsed').innerText = `${d}g ${h}s ${m}d ${s}s`;
+        }, 1000);
+
+        // 3. GAZ PEDALI & HAPTIC
+        let gVal = 0, gInt;
+        const pBtn = document.getElementById('pedal-btn');
+        function pStart() {
+            gInt = setInterval(() => {
+                gVal += 2; if(gVal > 100) gVal = 100;
+                document.getElementById('fill').style.width = gVal + '%';
+                if(navigator.vibrate) navigator.vibrate(25);
+                if(gVal==100) document.getElementById('gas-msg').innerText = "LIMITSİZ GÜZELLİK! ⚠️";
+            }, 50);
+        }
+        pBtn.addEventListener('touchstart', pStart); pBtn.addEventListener('touchend', () => clearInterval(gInt));
+
+        // 4. ÇARK
+        let rot = 0;
+        function spin() {
+            rot += Math.floor(Math.random() * 500) + 2000;
+            document.getElementById('wheel').style.transform = `rotate(${rot}deg)`;
+            setTimeout(() => {
+                const res = ["Masaj", "Evet Günü", "Öpücük", "Sihirli Değnek", "Şanslı Gün"];
+                const win = res[Math.floor(Math.random()*5)];
+                document.getElementById('wheel-res').innerText = "Sonuç: " + win;
+                if(win == "Sihirli Değnek") {
+                    document.body.classList.add('starry');
+                    alert("Sen dokunduğun her yeri güzelleştiriyorsun...");
+                }
+            }, 4000);
+        }
+
+        // 5. BAHÇE
+        let wVal = 0, wInt;
+        document.getElementById('water-btn').addEventListener('touchstart', () => {
+            wInt = setInterval(() => {
+                wVal += 0.05; if(wVal > 1) wVal = 1;
+                document.querySelectorAll('.flower').forEach(f => f.style.transform = `scaleY(${wVal})`);
+                if(wVal==1) document.getElementById('garden-msg').classList.remove('hidden');
+            }, 100);
+        });
+        document.getElementById('water-btn').addEventListener('touchend', () => clearInterval(wInt));
+
+        // 6. DEDEKTÖR (KAMERA)
+        async function detect() {
+            document.getElementById('cam-box').classList.remove('hidden');
+            const stream = await navigator.mediaDevices.getUserMedia({video:true});
+            document.getElementById('vid').srcObject = stream;
+            document.getElementById('det-res').innerText = "Analiz Ediliyor...";
+            setTimeout(() => {
+                document.getElementById('det-res').innerText = "HATA: Güzellik seviyesi ölçülemiyor!";
+            }, 3000);
+        }
+
+        // 7. TEST
+        let qI = 0;
+        const qs = ["Dünyanın en şanslı insanı kimdir?", "Seni kim dünyalar kadar seviyor?", "En güzel manzara nedir?", "Huzur nerededir?", "Bu site neden yapıldı?"];
+        function qNext() {
+            qI++; if(qI < 5) document.getElementById('q-text').innerText = qs[qI];
+            else document.getElementById('q-area').innerHTML = "<b>Aşkınız Onaylandı! ❤️</b>";
+        }
+
+        // 8. LABİRENT JOYSTICK
+        const player = document.getElementById('player');
+        let px = 10, py = 350;
+        document.getElementById('maze-area').addEventListener('touchmove', (e) => {
+            const t = e.touches[0];
+            const rect = e.currentTarget.getBoundingClientRect();
+            px = t.clientX - rect.left; py = t.clientY - rect.top;
+            player.style.left = px + 'px'; player.style.top = py + 'px';
+            if(py < 30) alert("Sen benim hayatımın en güzel yolculuğusun... ❤️");
+            if(navigator.vibrate) navigator.vibrate(10);
+        });
+    </script>
+</body>
+</html>
